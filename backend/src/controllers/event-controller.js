@@ -76,6 +76,18 @@ export async function updateEvent(req, res, next) {
             return notFound(res);
         }
 
+        const existingEvent = await Event.findById(req.params.id);
+
+        if (!existingEvent) {
+            return notFound(res);
+        }
+
+        if (existingEvent.owner.toString() !== req.user.id.toString()) {
+            return res.status(403).json({
+                error: { message: "Forbidden" }
+            });
+        }
+
         const body = req.body ?? {};
 
         if (Object.keys(body).length === 0) {
@@ -123,8 +135,22 @@ export async function updateEvent(req, res, next) {
 
 export async function deleteEvent(req, res, next) {
     try {
-        if (!mongoose.isValidObjectId(req.params.id))
+        if (!mongoose.isValidObjectId(req.params.id)) {
             return notFound(res);
+        }
+
+        const existingEvent = await Event.findById(req.params.id);
+
+
+        if (!existingEvent) {
+            return notFound(res);
+        }
+
+        if (existingEvent.owner.toString() !== req.user.id.toString()) {
+            return res.status(403).json({
+                error: { message: "Forbidden" }
+            });
+        }
 
         const event = await Event.findByIdAndDelete(req.params.id);
 
