@@ -46,6 +46,12 @@ const eventSchema = new mongoose.Schema({
         trim: true,
         maxlength: 500,
         default: ""
+    },
+
+    owner: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     }
 
 }, {
