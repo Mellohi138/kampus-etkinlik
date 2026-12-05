@@ -83,7 +83,7 @@ export async function login(req, res, next) {
             });
         }
 
-        const passwordMatch = bcrypt.compare(
+        const passwordMatch = await bcrypt.compare(
             password,
             user.passwordHash
         );
