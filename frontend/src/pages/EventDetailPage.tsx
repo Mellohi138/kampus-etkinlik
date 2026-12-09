@@ -91,11 +91,11 @@ export default function EventDetailPage() {
         <>
             <h2>Etkinlik Detayları</h2>
 
-            deleteError && (
-            <p className="hata-metni" role="alert">
-                {deleteError}
-            </p>
-            )
+            {deleteError && (
+                <p className="hata-metni" role="alert">
+                    {deleteError}
+                </p>
+            )}
 
             <EventDetail
                 event={event}
