@@ -1,6 +1,23 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
-import type { CampusEvent, Category } from "../types/campus-event";
-import { events as initialEvents } from "../data/events";
+import {
+    createContext,
+    useContext,
+    useState,
+    useEffect,
+    useCallback,
+    type ReactNode
+} from "react";
+
+import type {
+    CampusEvent,
+    Category
+} from "../types/campus-event";
+
+import {
+    getEvents,
+    type EventFilters
+} from "../api/event-service";
+
+import { getErrorMessage } from "../api/client";
 import { inputDateToApiDate } from "../utils/formatDate";
 
 export interface EventFormData {
@@ -16,6 +33,9 @@ export interface EventFormData {
 
 interface EventsContextValue {
     events: CampusEvent[];
+    loading: boolean;
+    error: string;
+    loadEvents: (params?: EventFilters) => Promise<void>;
     addEvent: (data: EventFormData) => void;
     updateEvent: (id: string, data: EventFormData) => void;
     deleteEvent: (id: string) => void;
@@ -38,23 +58,66 @@ function toEvent(id: string, data: EventFormData): CampusEvent {
     };
 }
 
-export function EventsProvider({ children }: { children: ReactNode }) {
-    const [events, setEvents] = useState<CampusEvent[]>(initialEvents);
+export function EventsProvider({
+    children
+}: {
+    children: ReactNode
+}) {
+    const [events, setEvents] = useState<CampusEvent[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    const loadEvents = useCallback(async (params?: EventFilters) => {
+        setLoading(true);
+        setError("");
+
+        try {
+            const data = await getEvents(params);
+            setEvents(data);
+        } catch (err) {
+            setError(getErrorMessage(err));
+        } finally {
+            setLoading(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        void loadEvents();
+    }, [loadEvents]);
 
     function addEvent(data: EventFormData) {
-        setEvents([...events, toEvent(`event-${Date.now()}`, data)]);
+        setEvents(current => [
+            ...current,
+            toEvent(`event-${Date.now()}`, data)
+        ]);
     }
 
     function updateEvent(id: string, data: EventFormData) {
-        setEvents(events.map((e) => (e._id === id ? toEvent(id, data) : e)));
+        setEvents(current =>
+            current.map(e =>
+                e._id === id ? toEvent(id, data) : e
+            )
+        );
     }
 
     function deleteEvent(id: string) {
-        setEvents(events.filter((e) => e._id !== id));
+        setEvents(current =>
+            current.filter(e => e._id !== id)
+        );
     }
 
     return (
-        <EventsContext.Provider value={{ events, addEvent, updateEvent, deleteEvent }}>
+        <EventsContext.Provider
+            value={{
+                events,
+                loading,
+                error,
+                loadEvents,
+                addEvent,
+                updateEvent,
+                deleteEvent
+            }}
+        >
             {children}
         </EventsContext.Provider>
     );
@@ -62,8 +125,10 @@ export function EventsProvider({ children }: { children: ReactNode }) {
 
 export function useEvents() {
     const value = useContext(EventsContext);
+
     if (value === null) {
         throw new Error("EventsProvider bulunamadı!");
     }
+
     return value;
 }
