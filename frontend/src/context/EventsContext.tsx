@@ -13,8 +13,10 @@ import type {
 } from "../types/campus-event";
 
 import {
+    createEvent,
     getEvents,
-    type EventFilters
+    type EventFilters,
+    type EventPayload
 } from "../api/event-service";
 
 import { getErrorMessage } from "../api/client";
@@ -36,7 +38,7 @@ interface EventsContextValue {
     loading: boolean;
     error: string;
     loadEvents: (params?: EventFilters) => Promise<void>;
-    addEvent: (data: EventFormData) => void;
+    addEvent: (data: EventFormData) => Promise<CampusEvent>;
     updateEvent: (id: string, data: EventFormData) => void;
     deleteEvent: (id: string) => void;
 }
@@ -85,11 +87,25 @@ export function EventsProvider({
         void loadEvents();
     }, [loadEvents]);
 
-    function addEvent(data: EventFormData) {
+    async function addEvent(data: EventFormData): Promise<CampusEvent> {
+        const payload: EventPayload = {
+            title: data.title.trim(),
+            category: data.category as Category,
+            capacity: Number(data.capacity),
+            date: inputDateToApiDate(data.date),
+            time: data.time,
+            location: data.location.trim(),
+            description: data.description.trim()
+        };
+
+        const createdEvent = await createEvent(payload);
+
         setEvents(current => [
-            ...current,
-            toEvent(`event-${Date.now()}`, data)
+            createdEvent,
+            ...current
         ]);
+
+        return createdEvent;
     }
 
     function updateEvent(id: string, data: EventFormData) {

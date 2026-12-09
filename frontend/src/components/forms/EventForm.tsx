@@ -5,13 +5,15 @@ import { validateEvent, type EventFormErrors } from "../../utils/validate-event"
 interface EventFormProps {
     initialData: EventFormData;
     submitText: string;
-    onSubmit: (data: EventFormData) => void;
+    onSubmit: (data: EventFormData) => void | Promise<void>;
+    isSubmitting?: boolean;
 }
 
 export default function EventForm({
     initialData,
     submitText,
     onSubmit,
+    isSubmitting = false,
 }: EventFormProps) {
     const [data, setData] = useState<EventFormData>(initialData);
     const [errors, setErrors] = useState<EventFormErrors>({});
@@ -25,13 +27,14 @@ export default function EventForm({
         });
     }
 
-    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
+
         const found = validateEvent(data);
         setErrors(found);
 
         if (Object.keys(found).length === 0) {
-            onSubmit(data);
+            await onSubmit(data);
         }
     }
 
@@ -116,9 +119,12 @@ export default function EventForm({
                 <div className="form-grup">
                     <label htmlFor="capacity">Kontenjan *</label>
                     <input
-                        type="text"
+                        type="number"
                         id="capacity"
                         name="capacity"
+                        min={1}
+                        max={1000}
+                        step={1}
                         placeholder="1 - 1000 arası"
                         value={data.capacity}
                         onChange={handleChange}
@@ -140,8 +146,12 @@ export default function EventForm({
                     {errors.description && <span className="hata-metni">{errors.description}</span>}
                 </div>
 
-                <button type="submit" className="kaydet-btn">
-                    {submitText}
+                <button
+                    type="submit"
+                    className="kaydet-btn"
+                    disabled={isSubmitting}
+                >
+                    {isSubmitting ? "Kaydediliyor..." : submitText}
                 </button>
             </form>
         </div>
