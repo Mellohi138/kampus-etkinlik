@@ -14,7 +14,7 @@ import AdminPage from "./pages/AdminPage";
 import AddEventPage from "./pages/AddEventPage";
 import EditEventPage from "./pages/EditEventPage";
 import NotFoundPage from "./pages/NotFoundPage";
-
+import ProtectedRoute from "./components/ProtectedRoute";
 function App() {
     return (
         <>
@@ -25,12 +25,17 @@ function App() {
                     <Route path="/" element={<HomePage />} />
                     <Route path="/events" element={<EventsPage />} />
                     <Route path="/events/:id" element={<EventDetailPage />} />
+
                     <Route path="/login" element={<LoginPage />} />
                     <Route path="/register" element={<RegisterPage />} />
                     <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-                    <Route path="/admin" element={<AdminPage />} />
-                    <Route path="/admin/new" element={<AddEventPage />} />
-                    <Route path="/admin/:id/edit" element={<EditEventPage />} />
+
+                    <Route element={<ProtectedRoute />}>
+                        <Route path="/admin" element={<AdminPage />} />
+                        <Route path="/admin/new" element={<AddEventPage />} />
+                        <Route path="/admin/:id/edit" element={<EditEventPage />} />
+                    </Route>
+
                     <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </main>

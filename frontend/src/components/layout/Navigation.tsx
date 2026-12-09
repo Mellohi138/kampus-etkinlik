@@ -1,23 +1,64 @@
-import { NavLink } from "react-router-dom";
-
-const menu = [
-    { to: "/", label: "Ana Sayfa" },
-    { to: "/events", label: "Etkinlikler" },
-    { to: "/admin", label: "Yönetim" },
-    { to: "/login", label: "Giriş" },
-];
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 export default function Navigation() {
+    const { user, loading, logout } = useAuth();
+    const navigate = useNavigate();
+
+    function handleLogout() {
+        logout();
+        navigate("/", { replace: true });
+    }
+
     return (
         <nav>
             <ul>
-                {menu.map((item) => (
-                    <li key={item.to}>
-                        <NavLink to={item.to} end={item.to === "/"}>
-                            {item.label}
-                        </NavLink>
-                    </li>
-                ))}
+                <li>
+                    <NavLink to="/" end>
+                        Ana Sayfa
+                    </NavLink>
+                </li>
+
+                <li>
+                    <NavLink to="/events">
+                        Etkinlikler
+                    </NavLink>
+                </li>
+
+                {!loading && (
+                    user ? (
+                        <>
+                            <li>
+                                <NavLink to="/admin">
+                                    Yönetim
+                                </NavLink>
+                            </li>
+
+                            <li>
+                                <button
+                                    type="button"
+                                    onClick={handleLogout}
+                                >
+                                    Çıkış Yap
+                                </button>
+                            </li>
+                        </>
+                    ) : (
+                        <>
+                            <li>
+                                <NavLink to="/login">
+                                    Giriş
+                                </NavLink>
+                            </li>
+
+                            <li>
+                                <NavLink to="/register">
+                                    Kayıt Ol
+                                </NavLink>
+                            </li>
+                        </>
+                    )
+                )}
             </ul>
         </nav>
     );
