@@ -87,17 +87,15 @@ export default function EventDetailPage() {
         }
     }
 
-    {
-        deleteError && (
-            <p className="hata-metni" role="alert">
-                {deleteError}
-            </p>
-        )
-    }
-
     return (
         <>
             <h2>Etkinlik Detayları</h2>
+
+            deleteError && (
+            <p className="hata-metni" role="alert">
+                {deleteError}
+            </p>
+            )
 
             <EventDetail
                 event={event}
