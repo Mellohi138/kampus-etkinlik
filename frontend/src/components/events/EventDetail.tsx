@@ -4,7 +4,7 @@ import { formatDate } from "../../utils/formatDate";
 interface EventDetailProps {
     event: CampusEvent;
     onBack: () => void;
-    onEdit: (id: string) => void;
+    onEdit?: (id: string) => void;
 }
 
 export default function EventDetail({ event, onBack, onEdit }: EventDetailProps) {
@@ -33,17 +33,21 @@ export default function EventDetail({ event, onBack, onEdit }: EventDetailProps)
                         }}
                     >
                         &larr; Listeye dön
-                    </a>{" | "}
-                    <a
-                        href="#update"
-                        className="detay-link"
-                        onClick={(e) => {
-                            e.preventDefault();
-                            onEdit(event._id);
-                        }}
-                    >
-                        Bu etkinliği güncelle
-                    </a>
+                    </a>{onEdit && (
+                        <>
+                            {" | "}
+                            <a
+                                href="#update"
+                                className="detay-link"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    onEdit(event._id);
+                                }}
+                            >
+                                Bu etkinliği güncelle
+                            </a>
+                        </>
+                    )}
                 </div>
             </div>
 

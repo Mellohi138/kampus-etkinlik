@@ -14,7 +14,7 @@ export default function EventForm({
     onSubmit,
 }: EventFormProps) {
     const [data, setData] = useState<EventFormData>(initialData);
-    const [errors, setErrors] = useState<EventFormErrors>({}); // Hata state'i
+    const [errors, setErrors] = useState<EventFormErrors>({});
 
     function handleChange(
         e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -27,10 +27,9 @@ export default function EventForm({
 
     function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        const found = validateEvent(data); // Doğrulamayı çalıştır[cite: 14]
+        const found = validateEvent(data);
         setErrors(found);
 
-        // Hata yoksa üst componente bildir[cite: 14]
         if (Object.keys(found).length === 0) {
             onSubmit(data);
         }
@@ -39,7 +38,6 @@ export default function EventForm({
     return (
         <div className="form-icerik">
             <form onSubmit={handleSubmit} noValidate>
-                {/* Etkinlik Adı */}
                 <div className="form-grup">
                     <label htmlFor="title">Etkinlik Adı *</label>
                     <input
@@ -55,7 +53,6 @@ export default function EventForm({
                     {errors.title && <span className="hata-metni">{errors.title}</span>}
                 </div>
 
-                {/* Kategori */}
                 <div className="form-grup">
                     <label htmlFor="category">Kategori *</label>
                     <select
@@ -76,7 +73,6 @@ export default function EventForm({
                     {errors.category && <span className="hata-metni">{errors.category}</span>}
                 </div>
 
-                {/* Tarih */}
                 <div className="form-grup">
                     <label htmlFor="date">Tarih *</label>
                     <input
@@ -90,7 +86,6 @@ export default function EventForm({
                     {errors.date && <span className="hata-metni">{errors.date}</span>}
                 </div>
 
-                {/* Saat */}
                 <div className="form-grup">
                     <label htmlFor="time">Saat *</label>
                     <input
@@ -104,7 +99,6 @@ export default function EventForm({
                     {errors.time && <span className="hata-metni">{errors.time}</span>}
                 </div>
 
-                {/* Yer */}
                 <div className="form-grup">
                     <label htmlFor="location">Yer *</label>
                     <input
@@ -119,7 +113,6 @@ export default function EventForm({
                     {errors.location && <span className="hata-metni">{errors.location}</span>}
                 </div>
 
-                {/* Kontenjan */}
                 <div className="form-grup">
                     <label htmlFor="capacity">Kontenjan *</label>
                     <input
@@ -134,7 +127,6 @@ export default function EventForm({
                     {errors.capacity && <span className="hata-metni">{errors.capacity}</span>}
                 </div>
 
-                {/* Açıklama */}
                 <div className="form-grup">
                     <label htmlFor="description">Açıklama *</label>
                     <textarea
