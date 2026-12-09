@@ -29,6 +29,10 @@ export default function Navigation() {
                     user ? (
                         <>
                             <li>
+                                <span>{user.name}</span>
+                            </li>
+
+                            <li>
                                 <NavLink to="/admin">
                                     Yönetim
                                 </NavLink>
