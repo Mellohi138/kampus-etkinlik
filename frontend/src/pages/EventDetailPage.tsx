@@ -7,6 +7,9 @@ import type { CampusEvent } from "../types/campus-event";
 import { getEventById } from "../api/event-service";
 import { getErrorMessage } from "../api/client";
 
+import { useAuth } from "../context/AuthContext";
+import { useEvents } from "../context/EventsContext";
+
 export default function EventDetailPage() {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
@@ -14,6 +17,9 @@ export default function EventDetailPage() {
     const [event, setEvent] = useState<CampusEvent | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const { user } = useAuth();
+    const { deleteEvent } = useEvents();
+    const [deleteError, setDeleteError] = useState("");
 
     useEffect(() => {
         let cancelled = false;
@@ -63,6 +69,32 @@ export default function EventDetailPage() {
         return <p>Etkinlik bulunamadı.</p>;
     }
 
+    const eventId = event._id;
+    const isOwner = !!user && event.owner === user._id;
+
+    async function handleDelete() {
+        if (!window.confirm("Bu etkinliği silmek istediğinize emin misiniz?")) {
+            return;
+        }
+
+        setDeleteError("");
+
+        try {
+            await deleteEvent(eventId);
+            navigate("/events", { replace: true });
+        } catch (err) {
+            setDeleteError(getErrorMessage(err));
+        }
+    }
+
+    {
+        deleteError && (
+            <p className="hata-metni" role="alert">
+                {deleteError}
+            </p>
+        )
+    }
+
     return (
         <>
             <h2>Etkinlik Detayları</h2>
@@ -70,6 +102,12 @@ export default function EventDetailPage() {
             <EventDetail
                 event={event}
                 onBack={() => navigate("/events")}
+                onEdit={
+                    isOwner
+                        ? (id) => navigate(`/admin/${id}/edit`)
+                        : undefined
+                }
+                onDelete={isOwner ? handleDelete : undefined}
             />
         </>
     );

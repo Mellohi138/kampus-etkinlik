@@ -5,9 +5,15 @@ interface EventDetailProps {
     event: CampusEvent;
     onBack: () => void;
     onEdit?: (id: string) => void;
+    onDelete?: () => void;
 }
 
-export default function EventDetail({ event, onBack, onEdit }: EventDetailProps) {
+export default function EventDetail({
+    event,
+    onBack,
+    onEdit,
+    onDelete
+}: EventDetailProps) {
     return (
         <article className="detay-container detay-sayfasi-grid">
             <div className="afis-bolumu detay-sol">
@@ -47,6 +53,16 @@ export default function EventDetail({ event, onBack, onEdit }: EventDetailProps)
                                 Bu etkinliği güncelle
                             </a>
                         </>
+                    )}
+
+                    {onDelete && (
+                        <button
+                            type="button"
+                            className="buton buton-sil"
+                            onClick={onDelete}
+                        >
+                            Etkinliği Sil
+                        </button>
                     )}
                 </div>
             </div>

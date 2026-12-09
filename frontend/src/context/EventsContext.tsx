@@ -15,6 +15,8 @@ import type {
 import {
     createEvent,
     getEvents,
+    updateEvent as updateEventRequest,
+    deleteEvent as deleteEventRequest,
     type EventFilters,
     type EventPayload
 } from "../api/event-service";
@@ -39,24 +41,21 @@ interface EventsContextValue {
     error: string;
     loadEvents: (params?: EventFilters) => Promise<void>;
     addEvent: (data: EventFormData) => Promise<CampusEvent>;
-    updateEvent: (id: string, data: EventFormData) => void;
-    deleteEvent: (id: string) => void;
+    updateEvent: (id: string, data: EventFormData) => Promise<CampusEvent>;
+    deleteEvent: (id: string) => Promise<void>;
 }
 
 const EventsContext = createContext<EventsContextValue | null>(null);
 
-function toEvent(id: string, data: EventFormData): CampusEvent {
+function toEventPayload(data: EventFormData): EventPayload {
     return {
-        _id: id,
-        owner: "",
         title: data.title.trim(),
         category: data.category as Category,
         capacity: Number(data.capacity),
         date: inputDateToApiDate(data.date),
         time: data.time,
-        location: data.location,
-        description: data.description,
-        image: data.image || "/afis.svg",
+        location: data.location.trim(),
+        description: data.description.trim()
     };
 }
 
@@ -108,17 +107,29 @@ export function EventsProvider({
         return createdEvent;
     }
 
-    function updateEvent(id: string, data: EventFormData) {
+    async function updateEvent(
+        id: string,
+        data: EventFormData
+    ): Promise<CampusEvent> {
+        const updatedEvent = await updateEventRequest(
+            id,
+            toEventPayload(data)
+        );
+
         setEvents(current =>
-            current.map(e =>
-                e._id === id ? toEvent(id, data) : e
+            current.map(event =>
+                event._id === id ? updatedEvent : event
             )
         );
+
+        return updatedEvent;
     }
 
-    function deleteEvent(id: string) {
+    async function deleteEvent(id: string): Promise<void> {
+        await deleteEventRequest(id);
+
         setEvents(current =>
-            current.filter(e => e._id !== id)
+            current.filter(event => event._id !== id)
         );
     }
 
