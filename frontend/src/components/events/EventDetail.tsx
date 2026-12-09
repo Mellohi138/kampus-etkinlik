@@ -54,15 +54,15 @@ export default function EventDetail({
                             </a>
                         </>
                     )}
-
+                    {" | "}
                     {onDelete && (
-                        <button
-                            type="button"
-                            className="buton buton-sil"
+                        <a
+                            href="#update"
+                            className="detay-link"
                             onClick={onDelete}
                         >
                             Etkinliği Sil
-                        </button>
+                        </a>
                     )}
                 </div>
             </div>
