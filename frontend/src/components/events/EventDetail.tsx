@@ -39,7 +39,7 @@ export default function EventDetail({ event, onBack, onEdit }: EventDetailProps)
                         className="detay-link"
                         onClick={(e) => {
                             e.preventDefault();
-                            onEdit(event.id);
+                            onEdit(event._id);
                         }}
                     >
                         Bu etkinliği güncelle

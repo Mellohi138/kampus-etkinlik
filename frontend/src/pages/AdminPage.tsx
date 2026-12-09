@@ -28,19 +28,19 @@ export default function AdminPage() {
                     </thead>
                     <tbody>
                         {events.map((event) => (
-                            <tr key={event.id}>
+                            <tr key={event._id}>
                                 <td data-baslik="Etkinlik">{event.title}</td>
                                 <td data-baslik="Tarih">{event.date}</td>
                                 <td data-baslik="Kategori">{event.category}</td>
                                 <td data-baslik="İşlemler" className="islemler">
-                                    <Link to={`/admin/${event.id}/edit`}>
+                                    <Link to={`/admin/${event._id}/edit`}>
                                         Düzenle
                                     </Link>
                                     <button
                                         className="buton buton-sil"
                                         onClick={() => {
                                             if (window.confirm(`"${event.title}" silinsin mi?`)) {
-                                                deleteEvent(event.id);
+                                                deleteEvent(event._id);
                                             }
                                         }}
                                     >

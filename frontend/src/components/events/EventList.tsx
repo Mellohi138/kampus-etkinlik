@@ -19,7 +19,7 @@ export default function EventList({
     return (
         <div className="etkinlik-grid etkinlikler-mobil-grid">
             {events.map((event) => (
-                <div key={event.id} style={{ marginBottom: "20px", padding: "15px", border: "1px solid #ddd", borderRadius: "8px" }}>
+                <div key={event._id} style={{ marginBottom: "20px", padding: "15px", border: "1px solid #ddd", borderRadius: "8px" }}>
                     <h3>{event.title}</h3>
                     <p>{event.description}</p>
                     <div style={{ margin: "10px 0" }}>
@@ -29,12 +29,12 @@ export default function EventList({
                     {onShowDetail ? (
                         <button
                             className="buton"
-                            onClick={() => onShowDetail(event.id)}
+                            onClick={() => onShowDetail(event._id)}
                         >
                             Detayları gör
                         </button>
                     ) : (
-                        <Link className="buton" to={`/events/${event.id}`}>
+                        <Link className="buton" to={`/events/${event._id}`}>
                             Detayları gör
                         </Link>
                     )}

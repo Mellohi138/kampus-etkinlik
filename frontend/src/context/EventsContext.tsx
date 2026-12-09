@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import type { CampusEvent, Category } from "../types/campus-event";
 import { events as initialEvents } from "../data/events";
+import { inputDateToApiDate } from "../utils/formatDate";
 
 export interface EventFormData {
     title: string;
@@ -24,11 +25,12 @@ const EventsContext = createContext<EventsContextValue | null>(null);
 
 function toEvent(id: string, data: EventFormData): CampusEvent {
     return {
-        id,
+        _id: id,
+        owner: "",
         title: data.title.trim(),
         category: data.category as Category,
         capacity: Number(data.capacity),
-        date: data.date,
+        date: inputDateToApiDate(data.date),
         time: data.time,
         location: data.location,
         description: data.description,
@@ -44,11 +46,11 @@ export function EventsProvider({ children }: { children: ReactNode }) {
     }
 
     function updateEvent(id: string, data: EventFormData) {
-        setEvents(events.map((e) => (e.id === id ? toEvent(id, data) : e)));
+        setEvents(events.map((e) => (e._id === id ? toEvent(id, data) : e)));
     }
 
     function deleteEvent(id: string) {
-        setEvents(events.filter((e) => e.id !== id));
+        setEvents(events.filter((e) => e._id !== id));
     }
 
     return (

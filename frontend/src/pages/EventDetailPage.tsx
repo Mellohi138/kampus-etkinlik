@@ -7,7 +7,7 @@ export default function EventDetailPage() {
     const { events } = useEvents();
     const navigate = useNavigate();
 
-    const event = events.find((e) => e.id === id);
+    const event = events.find((e) => e._id === id);
 
     if (!event) {
         return <p>Etkinlik bulunamadı.</p>;
@@ -19,7 +19,7 @@ export default function EventDetailPage() {
             <EventDetail
                 event={event}
                 onBack={() => navigate("/events")}
-                onEdit={() => navigate(`/admin/${event.id}/edit`)}
+                onEdit={() => navigate(`/admin/${event._id}/edit`)}
             />
         </>
     );

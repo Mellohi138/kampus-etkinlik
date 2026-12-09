@@ -14,7 +14,7 @@ export default function EventCard({ event }: EventCardProps) {
                 <span><strong>Tarih:</strong> {event.date}</span>
                 <span><strong>Kategori:</strong> {event.category}</span>
             </div>
-            <Link className="buton" to={`/events/${event.id}`}>
+            <Link className="buton" to={`/events/${event._id}`}>
                 Detayları gör
             </Link>
         </div>

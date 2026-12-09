@@ -3,6 +3,7 @@ import EventForm from "../components/forms/EventForm";
 import NotFoundPage from "./NotFoundPage";
 import { useEvents, type EventFormData } from "../context/EventsContext";
 import { findEventById } from "../utils/filter-events";
+import { apiDateToInputDate } from "../utils/formatDate";
 
 export default function EditEventPage() {
     const { id } = useParams();
@@ -17,7 +18,7 @@ export default function EditEventPage() {
         title: event.title,
         category: event.category,
         capacity: String(event.capacity),
-        date: event.date,
+        date: apiDateToInputDate(event.date),
         time: event.time,
         location: event.location,
         description: event.description,
